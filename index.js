@@ -35,22 +35,22 @@
         hiddenSpan.textContent = counts.hidden;
         totalSpan.textContent = counts.total;
         
-        const p = Math.max(0, Math.min(counts.percent, 100)); // 0–100
+        const p = Math.max(0, Math.min(counts.percent, 100));
         
         if (p === 0) {
-            // Нет скрытых — обычный фон темы
             counterElement.style.background = 'var(--SmartThemeBlurTintColor)';
             counterElement.style.color = '#999';
             counterElement.style.textShadow = 'none';
         } else {
-            // Прогресс‑градиент: слева цвет, справа фон темы
-            // Можно поменять цвета градиента тут
-            const grad = 'linear-gradient(90deg, #ff6b9d, #ffa5c0)';
             counterElement.style.background = `
-                linear-gradient(90deg, #ff6b9d 0%, #ffa5c0 ${p}%, var(--SmartThemeBlurTintColor) ${p}%, var(--SmartThemeBlurTintColor) 100%)
+                linear-gradient(90deg, 
+                    var(--SmartThemeBodyColor) 0%, 
+                    var(--SmartThemeBorderColor) ${p}%, 
+                    var(--SmartThemeBlurTintColor) ${p}%, 
+                    var(--SmartThemeBlurTintColor) 100%)
             `;
-            counterElement.style.color = '#fff';
-            counterElement.style.textShadow = '0 1px 3px rgba(0,0,0,0.45)';
+            counterElement.style.color = 'var(--SmartThemeBodyColor)';
+            counterElement.style.textShadow = '0 1px 2px rgba(0,0,0,0.3)';
         }
     }
     
