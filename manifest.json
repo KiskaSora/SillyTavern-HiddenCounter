@@ -1,0 +1,11 @@
+{
+  "display_name": "Hidden Messages Counter",
+  "description": "Shows count of hidden messages in current chat",
+  "loading_order": 1,
+  "requires": [],
+  "js": "index.js",
+  "author": "KiskaSora",
+  "version": "1.0.0",
+  "homepage": "https://github.com/KiskaSora/SillyTavern-HiddenCounter",
+  "auto_update": true
+}
