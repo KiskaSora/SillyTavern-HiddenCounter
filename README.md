@@ -10,6 +10,8 @@ A simple SillyTavern extension that shows how many messages are hidden in your c
 - Shows format: "hidden / total messages"
 - Auto-updates every 3 seconds
 - Colored gradient when messages are hidden
+- <img width="364" height="512" alt="image" src="https://github.com/user-attachments/assets/32d4c283-8f83-43b9-95e4-eaea06c77ce4" />
+
 
 ## Installation
 
