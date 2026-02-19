@@ -19,7 +19,7 @@ A simple SillyTavern extension that shows how many messages are hidden in your c
 1. Open SillyTavern
 2. Click Extensions (cube icon)
 3. Click "Install Extension"
-4. Paste URL: `https://github.com/your_username/SillyTavern-HiddenCounter`
+4. Paste URL: `(https://github.com/KiskaSora/SillyTavern-HiddenCounter)`
 5. Click OK
 
 ### Manual install
