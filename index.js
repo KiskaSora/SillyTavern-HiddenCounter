@@ -7,44 +7,28 @@ export function stopHiddenCounter() {
     stopCounter = undefined;
 }
 
-function createCounter() {
+function createCounter(getCurrentLocale) {
     const element = document.createElement('div');
     element.id = 'hidden-msg-counter';
-    element.className = 'wide100p';
-    element.style.cssText = `
-        color-scheme: light dark;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 8px 12px;
-        margin: 5px 0;
-        background: var(--SmartThemeBlurTintColor);
-        border: 1px solid var(--SmartThemeBorderColor);
-        border-radius: 8px;
-        font-size: 0.9em;
-        cursor: default;
-    `;
+    element.style.cssText = 'align-items: center; cursor: default; opacity: 1;';
+    const locale = getCurrentLocale?.() ?? document.documentElement.lang;
+    const label = locale.toLowerCase().split('-')[0] === 'ru' ? 'Скрытые сообщения' : 'Hidden messages';
 
-    const badgeStyle = 'background: Canvas; color: CanvasText; padding: 2px 6px; border-radius: 4px;';
     element.innerHTML = `
-        <div style="${badgeStyle} display: flex; align-items: center;">
-            <i class="fa-solid fa-ghost" style="font-size: 1.1em;" aria-hidden="true"></i>
-        </div>
-        <div style="${badgeStyle} font-weight: 600; font-size: 1.05em;">
+        <i class="fa-solid fa-ghost extensionsMenuExtensionButton" aria-hidden="true"></i>
+        <span>${label}</span>
+        <span style="margin-inline-start: auto; white-space: nowrap; font-weight: 600;">
             <span id="hidden-count">0</span> / <span id="total-count">0</span>
-        </div>
+        </span>
     `;
-
-    element.title = 'Hidden / Total messages';
     return element;
 }
 
-function startCounter({ eventSource, eventTypes }, getContext) {
-    const element = createCounter();
+function startCounter({ eventSource, eventTypes, getCurrentLocale }, getContext) {
+    const element = createCounter(getCurrentLocale);
     const hiddenSpan = element.querySelector('#hidden-count');
     const totalSpan = element.querySelector('#total-count');
     let menu;
-    let lastPercent = 0;
     let lastInlineDisplay;
     let refreshFrame;
     let refreshInterval;
@@ -69,13 +53,6 @@ function startCounter({ eventSource, eventTypes }, getContext) {
 
         if (hiddenSpan.textContent !== String(hidden)) hiddenSpan.textContent = hidden;
         if (totalSpan.textContent !== String(total)) totalSpan.textContent = total;
-
-        const percent = total ? Math.round((hidden / total) * 100) : 0;
-        if (percent === lastPercent) return;
-        lastPercent = percent;
-        element.style.background = percent
-            ? `linear-gradient(90deg, var(--SmartThemeBodyColor) 0%, var(--SmartThemeBorderColor) ${percent}%, var(--SmartThemeBlurTintColor) ${percent}%, var(--SmartThemeBlurTintColor) 100%)`
-            : 'var(--SmartThemeBlurTintColor)';
     }
 
     function scheduleUpdate() {
@@ -164,7 +141,7 @@ jQuery(() => {
         if (!eventTypes || typeof eventSource?.on !== 'function' || typeof eventSource.removeListener !== 'function') {
             throw new Error('SillyTavern chat events are unavailable');
         }
-        stopCounter = startCounter({ eventSource, eventTypes }, () => SillyTavern.getContext());
+        stopCounter = startCounter({ eventSource, eventTypes, getCurrentLocale: context.getCurrentLocale }, () => SillyTavern.getContext());
     } catch (error) {
         console.error('[Hidden Counter] Failed:', error);
     }
