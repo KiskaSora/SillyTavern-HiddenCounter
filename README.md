@@ -8,7 +8,7 @@ A simple SillyTavern extension that shows how many messages are hidden in your c
 
 - Displays hidden messages count in the Extensions menu
 - Shows format: "hidden / total messages"
-- Auto-updates every 3 seconds
+- Updates when opened and on chat events while open, with a 3-second fallback for /hide and /unhide
 - Colored gradient when messages are hidden
 - <img width="364" height="512" alt="image" src="https://github.com/user-attachments/assets/32d4c283-8f83-43b9-95e4-eaea06c77ce4" />
 
