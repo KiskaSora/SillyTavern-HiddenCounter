@@ -28,7 +28,7 @@ A simple SillyTavern extension that shows how many messages are hidden in your c
 ## Usage
 
 Open the Extensions menu to see the counter. It shows:
-- The Hidden messages row uses the active SillyTavern theme.
+- The Hidden messages row uses the active SillyTavern theme. Its gradient fills the share of messages that are hidden.
 - Format: X / Y (X hidden out of Y total)
 
 Use `/hide` and `/unhide` commands to manage message visibility.

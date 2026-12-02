@@ -10,7 +10,18 @@ export function stopHiddenCounter() {
 function createCounter(getCurrentLocale) {
     const element = document.createElement('div');
     element.id = 'hidden-msg-counter';
-    element.style.cssText = 'align-items: center; cursor: default; opacity: 1;';
+    element.style.cssText = `
+        align-items: center;
+        cursor: default;
+        opacity: 1;
+        border-radius: 8px;
+        background-image: linear-gradient(90deg,
+            color-mix(in srgb, var(--SmartThemeQuoteColor, var(--SmartThemeBodyColor)) 34%, transparent),
+            color-mix(in srgb, var(--SmartThemeBorderColor, var(--SmartThemeBodyColor)) 20%, transparent) 82%,
+            transparent);
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+    `;
     const locale = getCurrentLocale?.() ?? document.documentElement.lang;
     const label = locale.toLowerCase().split('-')[0] === 'ru' ? 'Скрытые сообщения' : 'Hidden messages';
 
@@ -29,6 +40,7 @@ function startCounter({ eventSource, eventTypes, getCurrentLocale }, getContext)
     const hiddenSpan = element.querySelector('#hidden-count');
     const totalSpan = element.querySelector('#total-count');
     let menu;
+    let lastPercentage = 0;
     let lastInlineDisplay;
     let refreshFrame;
     let refreshInterval;
@@ -53,6 +65,12 @@ function startCounter({ eventSource, eventTypes, getCurrentLocale }, getContext)
 
         if (hiddenSpan.textContent !== String(hidden)) hiddenSpan.textContent = hidden;
         if (totalSpan.textContent !== String(total)) totalSpan.textContent = total;
+
+        const percentage = total ? (hidden / total) * 100 : 0;
+        if (percentage !== lastPercentage) {
+            element.style.backgroundSize = `${percentage}% 100%`;
+            lastPercentage = percentage;
+        }
     }
 
     function scheduleUpdate() {
